@@ -8,10 +8,10 @@
             
             <ul class="navbar-nav ms-auto"> 
                 <li class="nav-item"><a class="nav-link active" href="#">Inicio admin</a></li>
-                <li class="nav-item"><a class="nav-link" href="#">Gestionar productos</a></li>
+                <li class="nav-item"><a class="nav-link" href="registrarProducto.php">Registrar productos</a></li>
+                 <li class="nav-item"><a class="nav-link" href="consultarProducto.php">Consultar productos</a></li>
                 <li class="nav-item"><a class="nav-link" href="#">Gestionar clientes</a></li>
-                <li class="nav-item"><a class="nav-link" href="#">Ver pedidos</a></li>
-                <li class="nav-item"><a class="nav-link" href="#">Ver proveedores</a></li>
+                <li class="nav-item"><a class="nav-link" href="presentación/gestionCatalogos.php">Gestión Catalogo</a></li>
             </ul>
             
             <div class="dropdown d-flex ms-3 me-2"> 

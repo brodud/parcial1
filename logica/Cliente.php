@@ -26,7 +26,6 @@ class Cliente extends Persona {
         $this -> fechaNacimiento = $fechaNacimiento;
     }
     
-
     public function registrar(){
         $conexion = new Conexion();
         $conexion -> abrir();
@@ -48,13 +47,12 @@ class Cliente extends Persona {
         $conexion -> cerrar();
         return $clientes;
     }
-
+        
     public function autenticar(){
         $conexion = new Conexion();
         $conexion -> abrir();
-        // Usamos el DAO para verificar credenciales y obtener el ID
         $clienteDAO = new ClienteDAO("", "", "", "", $this -> correo, $this -> clave);
-        $conexion -> ejecutar($clienteDAO -> autenticar()); // Necesitamos este método en ClienteDAO
+        $conexion -> ejecutar($clienteDAO -> autenticar());
         $tupla = $conexion -> registro();
         $conexion -> cerrar();
         if($tupla != null){
@@ -64,22 +62,18 @@ class Cliente extends Persona {
             return false;
         }
     }
-    public function consultarId(){
+    
+    public function consultarPorId(){
         $conexion = new Conexion();
         $conexion -> abrir();
-        $clienteDAO = new ClienteDAO("", "", "", "", $this -> correo, $this -> clave);
-        $conexion -> ejecutar($clienteDAO -> autenticarId());
+        $clienteDAO = new ClienteDAO($this -> id);
+        $conexion -> ejecutar($clienteDAO -> consultarPorId());
         $tupla = $conexion -> registro();
         $conexion -> cerrar();
-        if($tupla != null){
-            $this->nombre = $tupla[0];
-            $this->apellido = $tupla[1];
-            $this->fechaNacimiento = $tupla[2];
-            $this->correo = $tupla[3];
-        }
-        
+        $this -> nombre = $tupla[0];
+        $this -> apellido = $tupla[1];
+        $this -> correo = $tupla[2];
     }
-    
 }
 
 

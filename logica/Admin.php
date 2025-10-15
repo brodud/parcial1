@@ -22,19 +22,21 @@ class Admin extends Persona {
             return false;
         }
     }
-
-
-public function consultar(){
+    
+    public function consultarPorId(){
         $conexion = new Conexion();
-        $adminDAO = new AdminDAO($this -> id);
         $conexion -> abrir();
-        $conexion -> ejecutar($adminDAO -> consultar());
-        $datos = $conexion -> registro();
-        $this -> nombre = $datos[0];
-        $this -> apellido = $datos[1];
-        $this -> correo = $datos[2];
-        $conexion->cerrar();
+        $adminDAO = new AdminDAO($this -> id);
+        $conexion -> ejecutar($adminDAO -> consultarPorId());
+        $tupla = $conexion -> registro();
+        $conexion -> cerrar();
+        $this -> nombre = $tupla[0];
+        $this -> apellido = $tupla[1];
+        $this -> correo = $tupla[2];
     }
+    
 }
+
+
 
 ?>
